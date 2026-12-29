@@ -15,7 +15,37 @@
 
 ---
 
-## <img src="https://img.shields.io/badge/Beta_V2.0.1-Latest-00FF9D?style=for-the-badge" align="left" alt="Beta V2.0.1"/> &nbsp; The Beta Evolution (Auto-Updater & Bug Fixes)
+## <img src="https://img.shields.io/badge/v2.1.0-Latest-00FF9D?style=for-the-badge" align="left" alt="v2.1.0"/> &nbsp; The Polished Release (Full Audit &amp; Hardening)
+<br>
+
+**Release Date**: December 29, 2026
+
+### Critical Fixes
+- **Auto-Updater Root Detection** — Fixed a critical bug in `Jigar_Tools_Setup.bat` where extracting a release ZIP with a top-level `docs/` folder caused the updater to copy only `docs/` instead of updating the scripts. The updater now locates the folder containing `Jigar_Tools_Setup.bat`, works with both flat and single-folder archives, and preserves `bin\` along with user configs.
+- **Auto-Updater Folder Stability &amp; Defaults** — Stopped renaming the user's install folder on update (preserving System `PATH`, Desktop shortcuts, and git checkouts), replaced the stale `v40.0` fallback version with `v2.1.0`, enforced TLS 1.2 + GitHub `User-Agent`, filtered out draft releases, separated `prerelease` vs stable channels accurately, fixed numeric menu input validation, and fixed the batch `0>` redirect hazard by writing BOM-free UTF-8 `.version`.
+- **Batched `mkdir` CRLF Bug (Restore)** — `JigarSmartRestore.ps1` now writes `jgr_dirs.txt` with LF-only BOM-free UTF-8 (and strips `\r` defensively on Android), stopping Android `read -r` from creating directories with trailing carriage returns. Parent directories are also created top-down so newly created `/data/media/0` folders receive `1023:1023` (`media_rw`) ownership.
+- **Bulletproof ADB &amp; `su -c` Escaping** — Added proper Windows `CommandLineToArgvW` quoting (`ConvertTo-JgrWinArg`) and POSIX single-quote escaping (`ConvertTo-JgrPosixSingleQuoted`) in both engines, eliminating broken Stage 3 transfers on paths containing spaces, `'`, `"`, `$`, backticks, or backslashes. Native `adb root` devices no longer invoke `su -c` unnecessarily.
+- **Deadlock-Free Process Runner** — Replaced synchronous `WaitForExit()` calls after stream redirection with async stderr draining and guaranteed `Process.Dispose()` cleanup across all 20 parallel runspaces.
+- **Restore Safety &amp; Ownership** — Clicking **Restore Selected** with 0 checked items in INCLUDE mode now safely cancels instead of silently restoring everything. Added `chown 1023:1023` and `chmod 664` after Stage 2 `mv` under native ADB root, cleaned up failed partial temp files, enabled `subst` virtual drive `MAX_PATH` protection during restore, sorted snapshots newest-first by `LastWriteTime`, and guarded drive-root `Split-Path`.
+- **Null/Array ADB Output &amp; Filename Integrity** — Fixed `$rawModel.Trim()` null/array crashes in both scripts, replaced `.Trim()` with `.TrimEnd("`r")` during storage scans to preserve trailing spaces in Android filenames, added automatic `/data/media/0` → `/storage/emulated/0` scan fallback, and unified Windows path sanitization (invalid chars, trailing dots/spaces, control chars, reserved device names).
+- **HTML Ledger XSS &amp; Size Fixes** — Escaped all dynamic values in `Backup_Log.html` and `Restore_Log.html`, escaped `</` in embedded JSON, added `TB` support and comma stripping in `parseSize()`, capped embedded per-session logs at 5,000 entries for browser responsiveness, and switched to BOM-free UTF-8 output.
+- **WinForms TreeView Clipping Fix** — Fixed the right-side Confirm/Restore buttons clipping off the right edge of the initial window and overlapping left buttons at minimum width; added `logo.ico` window icon and `BeginUpdate`/`EndUpdate` around Expand/Collapse All.
+- **Lifecycle, `subst`, &amp; CRLF Hygiene** — Fixed literal double-quote passing to `subst`, switched orphan cleanup from wildcard `-like` to case-insensitive prefix matching, added `try/catch/finally` + `do..while($false)` guards so `RunspacePool`, `CancelKeyPress`, virtual drives, and transcripts always close cleanly, moved failed-file lists &gt;15 into `Logs\FailedSync_*.txt` / `FailedRestore_*.txt`, changed Stage 3 temp permissions from `chmod 777` to `chmod 644`, and normalized `.ps1`/`.bat` files to Windows CRLF with ASCII comments.
+
+### Launcher, Uninstaller &amp; Workflow Fixes
+- **Setup &amp; Device Status** — Quoted paths in UAC Admin relaunch (fixes spaces in path), switched System `PATH` registration to exact segment matching, fixed literal `-^>` carets in Device Status output, added Android version + root status readout, added an explicit warning that ColorOS/Oppo/OnePlus/Realme's `/sdcard/Android/data/` backup folder is excluded by default, cleared stale `%choice%` on empty Enter, and fixed mojibake comment encoding.
+- **Uninstaller Safety** — Quoted UAC Admin relaunch, added protected/drive-root safety guards before deleting external backup or install folders, switched working directory to `%TEMP%` prior to self-delete so Windows unlocks the folder, cleared stale prompt variables, and included `directory-ignore-list.ini` in optional config cleanup.
+- **Release Workflow (`.github/workflows/release.yml`)** — Fixed `make_latest` so pre-releases are no longer marked Latest, prevented workflow script injection via `env:` variables, fixed tag sorting (`--sort=-creatordate` + `grep -Fxv`), switched commit log parsing to `%x1f`, added required-file validation, and wrapped release ZIPs inside a single `Jigar_Tools_<version>/` top-level folder for backwards compatibility with older updaters.
+
+### Website &amp; Documentation Fixes
+- **Android Page Overhaul (`docs/android/`)** — Fixed 404 script path (`../app.js`), broken duplicate `<div class="stat-item">`, PC-script leftover copy, duplicate SVG icon, canonical/OG/JSON-LD metadata, and mismatched APK links.
+- **Shared Frontend (`docs/app.js`, `docs/style.css`)** — Guarded PC terminal simulation (`data-terminal-sim="pc"`) and stat counter (`data-count-to`) so they no longer overwrite the Android page, added accessible click/touch/Escape dropdown handling, fixed invalid CSS (`group: true`), defined missing `.t-magenta`, improved contrast and `:focus-visible` rings, and fixed mobile dropdown alignment.
+- **Donate Page (`docs/donate.html`)** — Removed duplicate inline scroll/hamburger listeners that broke the mobile menu, fixed `am=0` custom UPI links, synced fallback chip selection, fixed copy-button fallback UI and timer races.
+- **Assets &amp; Accuracy** — Converted `docs/logo.png` from JPEG data to a real optimized 512×512 PNG, rebuilt `logo.ico` with multi-resolution layers (16–256px), corrected all license references from MIT to **FriendlySource License v1.0**, removed leftover `androidpage.mhtml` and duplicate root `changelog.md`, updated `docs/sitemap.xml`, and fixed broken `file:///` links in this changelog.
+
+---
+
+## <img src="https://img.shields.io/badge/Beta_V2.0.1-Pre--release-00FF9D?style=for-the-badge" align="left" alt="Beta V2.0.1"/> &nbsp; The Beta Evolution (Auto-Updater &amp; Bug Fixes)
 <br>
 
 **Release Date**: July 11, 2026
@@ -35,13 +65,13 @@
 
 ---
 
-## <img src="https://img.shields.io/badge/v2.0_Gold_Edition-Current-FFD700?style=for-the-badge" align="left" alt="v2.0 Gold Edition"/> &nbsp; God Mode Unlocked (20x Titan Upgrade)
+## <img src="https://img.shields.io/badge/v2.0_Gold_Edition-Archived-FFD700?style=for-the-badge" align="left" alt="v2.0 Gold Edition"/> &nbsp; God Mode Unlocked (20x Titan Upgrade)
 <br>
 
 **Release Date**: June 13, 2026
 
 ### 🚀 Major Milestones & Architecture Refactor
-- **20x Parallel Titan Engine** — Upgraded both [JigarSmartSync.ps1](file:///d:/Desktop/jigar-tools/JigarSmartSync.ps1) and [JigarSmartRestore.ps1](file:///d:/Desktop/jigar-tools/JigarSmartRestore.ps1) to use exactly 20 concurrent ADB runspaces (threads), maximizing USB bandwidth and multi-core utilization.
+- **20x Parallel Titan Engine** — Upgraded both [JigarSmartSync.ps1](../JigarSmartSync.ps1) and [JigarSmartRestore.ps1](../JigarSmartRestore.ps1) to use exactly 20 concurrent ADB runspaces (threads), maximizing USB bandwidth and multi-core utilization.
 - **32-Bit Arithmetic Overflow Fix** — Fixed a critical `Int32` overflow bug where total bytes exceeding 2.14 GB crashed the Titan Engine counters. Enforced strict `[long]` casting for true infinite capacity.
 - **Batched Pre-Allocation Engine** — Neutralized the 50ms per-folder ADB startup bottleneck. The Titan Restore engine now uses a single batched script injection to instantly recreate directory structures on the phone, speeding up restore initializations by up to 100x.
 - **Single-Quote Path Trap Defeated** — Files with single quotes (e.g., `Don't Let Me Down.mp3`) no longer terminate the `su -c` fallback shell string. Robust escaping inside native `$env` variables handles even the most hostile paths smoothly.

@@ -11,8 +11,13 @@
 <br/>
 
 <a href="https://github.com/official-Arvind/jigar-tools/releases/latest">
-  <img src="https://img.shields.io/github/v/release/official-Arvind/jigar-tools?style=for-the-badge&logo=github&logoColor=white&label=Release%20Beta%20V2.0.1&color=00FF9D" alt="Latest Release"/>
+  <img src="https://img.shields.io/github/v/release/official-Arvind/jigar-tools?style=for-the-badge&logo=github&logoColor=white&label=Latest%20Release&color=00FF9D" alt="Latest Release"/>
 </a>
+&nbsp;
+<a href="https://official-arvind.github.io/jigar-tools/">
+  <img src="https://img.shields.io/badge/Website-Live-7B61FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website"/>
+</a>
+&nbsp;
 <a href="https://github.com/official-Arvind/jigar-tools/stargazers">
   <img src="https://img.shields.io/github/stars/official-Arvind/jigar-tools?style=for-the-badge&logo=starship&logoColor=white&color=f7c948" alt="Stars"/>
 </a>
@@ -22,12 +27,12 @@
 </a>
 &nbsp;
 <a href="LICENSE.md">
-  <img src="https://img.shields.io/badge/License-FriendlySource-orange?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"/>
+  <img src="https://img.shields.io/badge/License-FriendlySource_v1.0-orange?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License"/>
 </a>
 
 <br/><br/>
 
-> **The world's most aggressive, high-performance Android backup & restore suite.**
+> **An aggressive, high-performance Android backup & restore suite for Windows.**
 > Engineered for power users who refuse to wait. Free forever.
 
 <br/>
@@ -43,16 +48,16 @@
   <img src="https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=12,20,28&height=4&section=header" width="100%"/>
 </div>
 
-## 🛡️ Stability Policy (Gold Edition)
+## 🛡️ Stability Policy (v2.1.0 — Polished Edition)
 
 > [!IMPORTANT]
-> **Jigar Tools v2.0 is considered the final, feature-complete Gold Edition.** 
-> No further features or updates will be pushed to this repository, unless one of the following breaking changes occurs:
-> - Android OS level storage updates breaking current architecture
-> - ADB protocol revisions disrupting operations
-> - Critical data vulnerabilities
+> **Jigar Tools v2.1.0** consolidates the v2.0 Gold Engine, the Beta V2.0.1 Auto-Updater & Universal App Backup Helper, and a full project-wide bug/security/encoding audit into one rock-solid release.
+> Future updates focus strictly on:
+> - Android OS level storage updates affecting ADB access
+> - ADB protocol or Windows compatibility regressions
+> - Critical bugs, reliability fixes, or security issues
 
-*This ensures absolute maximum stability for your most critical data.*
+*This ensures maximum stability for your most critical data.*
 
 ---
 
@@ -62,17 +67,7 @@
 
 ## ⚡ What Is This?
 
-Jigar Tools is a **Windows-native toolkit** designed to sync your Android device to your PC at **absolute maximum velocity**. It leverages a **20-thread parallel ADB architecture**, a robust 3-stage fallback engine, and an elegant WinForms GUI that grants you surgical precision over what to back up or restore. No cloud dependencies. No subscriptions. Pure performance.
-
-<div align="center">
-  
-```text
-Initial Backup  (50 GB)  →  5–10 minutes   @ 80–150 MB/s
-Delta Sync      ( 5 GB)  →  < 2 minutes    @ 120–180 MB/s  
-Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
-```
-
-</div>
+Jigar Tools is a **Windows-native toolkit** designed to sync your Android device to your PC over USB at maximum hardware velocity. It leverages a **20-thread parallel ADB architecture**, a hardened 3-stage fallback engine, smart virtual drive `MAX_PATH` protection, and a dark-themed WinForms GUI that grants surgical precision over what to back up or restore. No cloud dependencies. No subscriptions. Pure performance.
 
 ---
 
@@ -85,14 +80,14 @@ Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
 ### 🚀 `JigarSmartSync.ps1`
 **Titan Backup Engine**
 
-- ⚡ **20x Parallel Threads** — Maximize USB bandwidth safely, bypassing the 32-bit `2.14GB` arithmetic overflow limits.
-- 🔁 **3-Stage Fallback** — Circumvents all known ADB path limitations (including single-quote path traps).
-- 📁 **Dynamic Device Folder** — Creates/uses a backup folder named after the device model (e.g. `22101316G`).
-- 💾 **Location Memory** — Automatically recalls your previous backup destination.
-- 🌲 **Interactive EXCLUDE Menu** — Exclude specific folders/files via an intuitive UI.
-- 🔄 **Delta Sync** — Intelligently transfers only modified or new files.
-- 📝 **Persistent Logging** — Comprehensive transcripts saved to `Logs\`.
-- ⛔ **Graceful Abortion** — Safely cleans ADB temporary files on `Ctrl+C`.
+- ⚡ **20x Parallel Threads** — Maximizes USB bandwidth safely using strict `[long]` counters (zero 32-bit `2.14 GB` overflow).
+- 🔁 **3-Stage Fallback** — Direct pull → PC temp pull → root/su copy (properly quoted for spaces, `'`, `"`, `$`, and Unicode).
+- 📁 **Dynamic Device Folder** — Creates/uses a sanitized backup folder named after the device model (e.g. `22101316G`).
+- 💾 **Location Memory** — Automatically recalls your previous backup destination via `settings.json`.
+- 🌲 **Interactive EXCLUDE Menu** — Exclude specific folders/files via a lazy-loaded TreeView GUI.
+- 🔄 **Delta Sync** — Intelligently transfers only missing or modified files (consistent Windows path normalization).
+- 📊 **HTML & Text Logging** — Safe XSS-escaped `Backup_Log.html` ledger plus full transcripts in `Logs\`.
+- ⛔ **Graceful Abort** — Cleans up RunspacePool, virtual drive, and ADB temp files on `Ctrl+C`.
 
 </td>
 <td width="50%" valign="top">
@@ -100,15 +95,15 @@ Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
 ### ⚡ `JigarSmartRestore.ps1`
 **Titan Restore Engine**
 
-- ⚡ **20x Parallel Threads** — Lightning-fast data restoration with batched `mkdir` directory pre-allocation.
-- 🔁 **3-Stage Fallback** — Bulletproof injection into the Android filesystem.
-- 🗂️ **Smart Backup Picker** — Automatically lists available device backups in a numbered console menu.
-- 🌲 **Interactive INCLUDE Menu** — Surgically select exact files/folders to restore.
+- ⚡ **20x Parallel Threads** — High-speed restoration with LF-safe batched top-down `mkdir` pre-allocation & `media_rw` ownership.
+- 🔁 **3-Stage Fallback** — Bulletproof injection into `/storage/emulated/0` or `/data/media/0` (root/non-root).
+- 🛣️ **Smart Virtual Drive** — Maps backup snapshots via `subst` to defeat Windows `MAX_PATH` during restore too.
+- 🗂️ **Smart Backup Picker** — Lists snapshots newest-first (by modified time) in a numbered console menu.
+- 🌲 **Interactive INCLUDE Menu** — Surgically select exact files/folders (cancels safely if 0 items are checked).
 - 🔄 **Delta Restore** — Bypasses identical files already present on the device.
-- 📻 **Media Scanner Trigger** — Broadcasts Android intents directly to index newly restored media in the Gallery instantly.
-- 💾 **Location Memory** — Pre-loads snapshots based on your `settings.json`.
-- 📝 **Persistent Logging** — Detailed operational logs preserved in `Logs\`.
-- ⛔ **Graceful Abortion** — Halts cleanly without leaving orphaned temp files.
+- 📻 **MediaStore Re-Index** — Triggers `scan_volume` (`external_primary` / `external`) and media broadcast after restore.
+- 📊 **HTML & Text Logging** — Safe XSS-escaped `Restore_Log.html` ledger plus full transcripts in `Logs\`.
+- ⛔ **Graceful Abort** — Halts cleanly without leaving orphaned temp files or virtual drives.
 
 </td>
 </tr>
@@ -123,7 +118,7 @@ Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
 | `[1]` | JigarSync Backup (20x Threads) |
 | `[2]` | Jigar Smart Restore (Full / Selective) |
 | `[3]` | Device Status & App Backup Helper |
-| `[4]` | Check for Updates (Auto-Updater) |
+| `[4]` | Check for Updates (STABLE / BETA channels) |
 | `[5]` | Exit (Kills ADB Server) |
 
 </td>
@@ -132,10 +127,12 @@ Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
 ### 🗑️ `Jigar_Tools_Uninstall.bat`
 **Clean System Uninstaller**
 
-- Strips the tool directory from your System `PATH`.
+- Strips the tool directory from System `PATH` cleanly.
 - Removes the Desktop shortcut cleanly.
 - Halts the background ADB server daemon.
-- Offers optional total wipe of all local backup data and logs.
+- Offers optional wipe of `Logs\`, `settings.json`, `.version`, and `directory-ignore-list.ini`.
+- Offers optional wipe of backup folders (with protected/root folder safety guards).
+- Cleanly self-deletes the install folder after releasing directory locks.
 
 </td>
 </tr>
@@ -147,45 +144,56 @@ Full Restore    (50 GB)  →  8–15 minutes   @ 60–120 MB/s
 
 ### Step 1 — Download
 
-Acquire the latest release ZIP from the **[Releases page](https://github.com/official-Arvind/jigar-tools/releases/latest)** and extract the contents anywhere on your system.
+Acquire the latest release ZIP from the **[Releases page](https://github.com/official-Arvind/jigar-tools/releases/latest)** and extract the folder anywhere on your PC.
 
 ### Step 2 — Initial Setup
 
-```
+```text
 Right-click on Jigar_Tools_Setup.bat → Run as Administrator
 ```
 
-The God Mode Launcher will autonomously:
+The Master Control Center will automatically:
 - ✅ Validate PowerShell 5.1+ compatibility.
-- ✅ Inject the tools directory into your System `PATH` permanently.
-- ✅ Generate a **"Jigar Tools"** shortcut on your Desktop.
-- ✅ Initialize core configuration files (`settings.json` and `.version`).
-- ✅ Boot directly into the Master Control Menu.
+- ✅ Register the tools directory in System `PATH` (exact segment matching).
+- ✅ Generate a **"Jigar Tools"** shortcut on your Desktop (OneDrive-aware).
+- ✅ Initialize the `.version` manifest (BOM-free UTF-8).
+- ✅ Launch directly into the Master Control Menu.
+
+*(Your `settings.json` is automatically created on your first Sync or Restore folder selection.)*
 
 ### Step 3 — Device Connection
 
-```
+```text
 1.  Connect your Android device via USB.
 2.  On the device → tap ALLOW for USB Debugging authorization.
-3.  Set the USB connection mode to File Transfer.
+3.  Set the USB connection mode to File Transfer (MTP).
 4.  Keep the screen UNLOCKED throughout the operation.
 ```
 
 ### Step 4 — Engage
 
-```
+```text
 [1] JigarSync Backup   →  Pull data: Phone to PC (20x Threads)
 [2] Smart Restore      →  Push data: PC to Phone (20x Threads)
-[3] Device Status      →  Check connection status & get App Backup instructions
-[4] Check for Updates  →  Trigger the GitHub auto-updater
+[3] Device Status      →  Connection, Android version, root check & App Backup guide
+[4] Check for Updates  →  GitHub auto-updater (STABLE / BETA channels)
 [5] Exit               →  Clean shutdown + ADB server termination
+```
+
+### Automation (Headless Mode)
+
+Run either engine directly with `-NonInteractive` to skip the folder picker (uses `settings.json`) and skip the TreeView filter menu:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\JigarSmartSync.ps1 -NonInteractive
+powershell -NoProfile -ExecutionPolicy Bypass -File .\JigarSmartRestore.ps1 -NonInteractive
 ```
 
 ---
 
 ## 🌲 Interactive Selection Menus
 
-Both core scripts launch an **optional, dark-themed WinForms TreeView GUI** post-scan—granting you absolute, granular control over the data payload before a single byte is transferred.
+Both core scripts launch an **optional, dark-themed WinForms TreeView GUI** post-scan—granting granular control over your data before a single byte is transferred.
 
 <table>
 <tr>
@@ -195,9 +203,9 @@ Both core scripts launch an **optional, dark-themed WinForms TreeView GUI** post
 
 - All nodes begin **unchecked** (Full Backup default).
 - Check nodes to explicitly **skip** them.
-- Checking a directory recursively skips its entire contents.
+- Checking a directory recursively skips its contents.
 - Uncheck a nested child to rescue it from a skipped parent.
-- Click **"Skip"** to bypass the menu and execute a full mirror.
+- Click **"Skip (Backup All)"** to bypass the menu and mirror everything.
 
 </td>
 <td width="50%" valign="top">
@@ -206,52 +214,53 @@ Both core scripts launch an **optional, dark-themed WinForms TreeView GUI** post
 
 - All nodes begin **unchecked** (Zero Restore default).
 - Check exact nodes you want **pushed back to the device**.
-- Precise partial selections are fully supported at any depth.
-- Click **"Restore All"** to bypass the menu and restore the entire snapshot.
+- Clicking **"Restore Selected"** with 0 checked items safely cancels without modifying your phone.
+- Click **"Restore All (Skip)"** to bypass the menu and restore the entire snapshot.
 
 </td>
 </tr>
 </table>
 
-**Most-Specific-Ancestor Logic** — If `/sdcard/DCIM` is excluded, but `/sdcard/DCIM/Camera` is explicitly included, the deeper instruction takes precedence. Complex selection matrices are handled flawlessly.
+**Most-Specific-Ancestor Logic** — If `DCIM` is checked and `DCIM/Camera` is unchecked, the deeper choice wins at every nesting depth.
 
-**Asynchronous Lazy Loading** — The GUI renders instantly, even when parsing 50,000+ files. Subdirectories are populated dynamically only upon expansion.
+**Lazy Loading** — Subdirectories populate dynamically only upon expansion so even 50,000+ file trees open instantly.
 
 ---
 
 ## 🔄 Intelligent Auto-Updater
 
-```
-[4] CHECK FOR UPDATES  →  Pings github.com/official-Arvind/jigar-tools
+```text
+[4] CHECK FOR UPDATES  →  Queries api.github.com/repos/official-Arvind/jigar-tools/releases
 
 Update Sequence:
-  1.  Parses local .version manifest.
-  2.  Queries the GitHub Releases API for the latest tag.
-  3.  Executes a version comparison.
-  4.  If an update exists: displays the changelog → prompts Y/N.
-  5.  Downloads release payload → extracts → overwrites core binaries.
-  6.  PRESERVES: settings.json, Logs\, and your local configurations.
-  7.  Updates local manifest → relaunches automatically.
+  1.  Reads local .version manifest (BOM-free UTF-8).
+  2.  Lets you choose STABLE or BETA release channels (filters out drafts).
+  3.  Downloads the release ZIP over TLS 1.2 with proper User-Agent header.
+  4.  Locates the package root containing Jigar_Tools_Setup.bat safely.
+  5.  Updates core scripts & assets in place (preserving PATH & Desktop shortcut).
+  6.  PRESERVES: settings.json, Logs\, *.log, directory-ignore-list.ini, and bin\.
+  7.  Updates .version and relaunches automatically.
 ```
 
 ---
 
 ## 🔧 Configuration Architecture
 
-> Core configuration files are **auto-generated dynamically at runtime**. Manual intervention is not required.
+> Runtime files below are created automatically (except `directory-ignore-list.ini`, which you can create manually).
 
-| Artifact | Generated By | Function |
+| Artifact | Created By | Function |
 |---|---|---|
-| `settings.json` | Titan Engine (Sync/Restore) | Persists your preferred base backup directory. |
-| `.version` | Master Control Center | Tracks the active build for the Auto-Updater. |
-| `Logs\` | Titan Engine (Sync/Restore) | Archives comprehensive operation transcripts. |
-| `directory-ignore-list.ini` | Titan Engine (Initial Sync) | Defines static paths to bypass during scans. |
+| `settings.json` | Sync / Restore | Persists your preferred base backup directory. |
+| `.version` | Setup / Auto-Updater | Tracks the active release tag for the Auto-Updater. |
+| `Logs\` | Sync / Restore | Archives full transcripts (`SyncLog_*.txt`, `RestoreLog_*.txt`) and error logs (`err.txt`). |
+| `Backup_Log.html` / `Restore_Log.html` | Sync / Restore | Visual ledger saved inside your base backup folder (last 50 sessions). |
+| `directory-ignore-list.ini` | User (optional) | Defines extra Android paths to skip during Sync and Restore. |
 
-**Modifying `directory-ignore-list.ini`** — Append absolute Android paths to permanently exclude them from operations:
+**Creating `directory-ignore-list.ini`** — Place it beside `JigarSmartSync.ps1`, one Android path per line:
 
 ```ini
 # One path per line. Lines prefixed with # are ignored.
-# (Note: /sdcard/Android/data and /sdcard/Android/obb are ignored by the script automatically)
+# (Note: /sdcard/Android/data and /sdcard/Android/obb are ignored automatically.)
 /sdcard/Telegram           # Media re-downloaded natively by the app
 /sdcard/DCIM/.thumbnails   # Disposable thumbnail cache
 ```
@@ -277,7 +286,7 @@ Update Sequence:
 <summary><b>🟡 Permission Denied / Read-Only Errors</b></summary>
 <br/>
 
-This is **expected behavior** for protected system directories. The Titan Engine automatically logs these and proceeds without interruption. Your personal payload (media, documents, downloads) will sync flawlessly. For absolute system access, root your device via Magisk and enforce a **Global Mount Namespace**.
+This is **expected behavior** for protected system directories. The Titan Engine logs these and continues without interruption. For deeper `/data/media/0` access, root your device via Magisk/KernelSU/APatch and enable a **Global Mount Namespace**; if `/data/media/0` returns empty, Jigar Tools automatically falls back to `/storage/emulated/0`.
 
 </details>
 
@@ -285,19 +294,19 @@ This is **expected behavior** for protected system directories. The Titan Engine
 <summary><b>🟡 Sub-Optimal Transfer Velocity</b></summary>
 <br/>
 
-- Ensure you are utilizing a **certified USB 3.0+ cable** (USB 2.0 is the primary bottleneck).
-- Connect directly to the motherboard; bypass external USB hubs.
-- Temporarily disable **Windows Defender Real-Time Protection** for your target backup directory.
+- Use a **certified USB 3.0+ cable** (USB 2.0 caps around 25–35 MB/s).
+- Connect directly to the motherboard; bypass unpowered USB hubs.
+- Temporarily exclude your backup folder from **Windows Defender Real-Time Protection**.
 - Disable battery saver modes on the Android device.
-- Ensure the device screen remains **active and unlocked**.
+- Keep the device screen **active and unlocked**.
 
 </details>
 
 <details>
-<summary><b>🟡 Operation Interrupted Mid-Transfer</b></summary>
+<summary><b>🟡 Operation Interrupted or Leftover Virtual Drive (Z:\)</b></summary>
 <br/>
 
-Simply **re-initiate the operation**. The Delta Sync engine will automatically compare file sizes and existence, bypassing already transferred data and seamlessly resuming from the point of failure.
+Simply **re-run the operation**. Delta Sync/Restore skips identical already-transferred files and resumes cleanly. If a force-closed window left a `Z:` drive mounted, run `subst Z: /D` in a terminal or re-launch Jigar Tools to auto-clean it.
 
 </details>
 
@@ -305,22 +314,21 @@ Simply **re-initiate the operation**. The Delta Sync engine will automatically c
 <summary><b>🔵 PowerShell Execution Policy Restrictions</b></summary>
 <br/>
 
-Execute `Jigar_Tools_Setup.bat` with Administrator privileges. The Master Control Center natively bypasses execution policies via `-ExecutionPolicy Bypass`, neutralizing this error under normal conditions.
+Execute `Jigar_Tools_Setup.bat` as Administrator. It launches PowerShell with `-ExecutionPolicy Bypass` automatically.
 
 </details>
 
 ---
 
-## 📊 Performance Matrix
+## 📊 Real-World Throughput
 
-| Operation Profile | Bandwidth | Expected Duration |
+| Connection Type | Typical Speed | Notes |
 |---|---|---|
-| Initial Full Sync (50 GB) | 80–150 MB/s | 5–10 min |
-| Delta Sync (5 GB modified) | 120–180 MB/s | ~2 min |
-| Full Snapshot Restore (50 GB) | 60–120 MB/s | 8–15 min |
-| Surgical Restore (Targeted) | 120–180 MB/s | Variable based on payload |
+| USB 2.0 (budget cables/ports) | 25–35 MB/s | Hardware bus limit |
+| USB 3.0+ (large media files) | 35–100+ MB/s | Depends on NAND flash & cable quality |
+| Delta Sync / Restore | Seconds to ~2 min | Transfers only new/modified files |
 
-*Real-world throughput is contingent upon USB cable specifications, NAND flash write speeds, host PC disk I/O, and ambient system overhead.*
+*Real-world throughput depends on USB controller speed, cable spec, file sizes, phone NAND speed, and host PC disk I/O.*
 
 ---
 
@@ -329,43 +337,41 @@ Execute `Jigar_Tools_Setup.bat` with Administrator privileges. The Master Contro
 | Prerequisite | Specification |
 |---|---|
 | **Host OS** | Windows 10 / Windows 11 |
-| **Environment** | PowerShell 5.1+ (Native to Windows 10/11) |
-| **ADB Binary** | Auto-detected globally or executed locally via `bin\adb.exe` |
+| **Environment** | PowerShell 5.1+ (built into Windows 10/11) |
+| **ADB Binary** | Uses `bin\adb.exe`, detects system `adb` in `PATH`, or auto-downloads official Platform-Tools |
 | **Device State** | USB Debugging authorized and active |
-| **Root Access** | Optional — unlocks the 3rd-stage system fallback |
+| **Root Access** | Optional — unlocks Stage 3 `/data/media/0` fallback |
 
-**For Rooted Hardware:** Enforce the Mount Namespace Mode to **Global** via Magisk Manager → Superuser → Shell. This activates the APatch Global Mount fallback, granting the Titan Engine absolute `/sdcard` dominance within the root namespace.
+**For Rooted Hardware:** Set Mount Namespace Mode to **Global** (Magisk Manager → Superuser → Shell) for full `/data/media/0` visibility.
 
 ---
 
 ## 🤝 Join the Builder Crew
 
-Jigar Tools is forged by the community. Every validated contribution permanently etches your name into this repository.
+Every validated contribution is welcome.
 
 ```bash
 # 1. Fork the repository
-# 2. Spin up a feature branch
-git checkout -b feature/QuantumOptimization
+# 2. Create a feature branch
+git checkout -b fix/your-improvement
 
-# 3. Commit your enhancements
-git commit -m "✨ Implement Quantum Optimization"
+# 3. Commit your changes
+git commit -m "fix: describe your improvement"
 
-# 4. Push to origin
-git push origin feature/QuantumOptimization
-
-# 5. Open a PR — Arvind Ji personally reviews all submissions.
+# 4. Push and open a Pull Request
+git push origin fix/your-improvement
 ```
 
-Consult the [CONTRIBUTING.md](docs/CONTRIBUTING.md) manifesto for advanced guidelines.
+See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) for coding standards and CRLF formatting guidelines.
 
 ---
 
 ## 💰 Fuel the Project
 
-If Jigar Tools salvaged your data or optimized your workflow, consider fueling further development:
+If Jigar Tools saved your data or hours of hassle, consider fueling future maintenance:
 
 > **UPI ID: `arvindji@fam`**
-> *(Compatible with GPay, PhonePe, Paytm, and all UPI clients)*
+> *(Compatible with GPay, PhonePe, Paytm, BHIM, and all UPI apps · [Donate Page](https://official-arvind.github.io/jigar-tools/donate.html))*
 
 ---
 
@@ -373,12 +379,12 @@ If Jigar Tools salvaged your data or optimized your workflow, consider fueling f
 
 Jigar Tools is **free** and will permanently remain so.
 
-- ✅ **Deploy it** for personal operations without restriction.
+- ✅ **Use it** for personal operations without restriction.
 - ✅ **Integrate it** into your **free** software (attribution and repo link required).
-- ✅ **Contribute** and elevate the project.
-- 🚫 **Do not monetize or sell this codebase.** That is the only non-negotiable rule.
+- ✅ **Contribute** and improve the project.
+- 🚫 **Do not monetize or sell this codebase.**
 
-Review the complete manifesto → [LICENSE.md](LICENSE.md)
+Read the complete license → [LICENSE.md](LICENSE.md)
 
 ---
 
@@ -386,6 +392,6 @@ Review the complete manifesto → [LICENSE.md](LICENSE.md)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:24243e,50:302b63,100:0f0c29&height=140&section=footer&text=Engineered%20with%20raw%20energy%20by%20Arvind%20Ji&fontSize=18&fontColor=ffffff&fontAlignY=65&animation=fadeIn" width="100%"/>
 
-**© 2026 Arvind Ji · [GitHub](https://github.com/official-Arvind) · [Official Repo](https://github.com/official-Arvind/jigar-tools)**
+**© 2026 Arvind Ji · [GitHub](https://github.com/official-Arvind) · [Website](https://official-arvind.github.io/jigar-tools/) · [Official Repo](https://github.com/official-Arvind/jigar-tools)**
 
 </div>

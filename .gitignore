@@ -11,29 +11,30 @@ settings.json
 # --- Operation logs (created by Start-Transcript) ---------------
 Logs/
 *.log
-# Note: *.txt excluded from docs/ — see negation below
+# Note: *.txt excluded from root — docs/ allowed
 *.txt
 !docs/*.txt
 !docs/robots.txt
 
-# --- Backup output folders (DeviceName_YYYY-MM-DD_HH-mm-ss) ----
+# --- Backup output folders (DeviceName or legacy dated folders) -
 *_????-??-??_*/
 Smart_Backup/
 
-# --- Ignore list (user-local, auto-created if missing) ----------
+# --- Ignore list (user-local) -----------------------------------
 directory-ignore-list.ini
 
-# --- Windows / system junk -------------------------------------
+# --- Windows / system junk --------------------------------------
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
-# --- Temp / update artifacts -----------------------------------
+# --- Temp / update / saved web artifacts ------------------------
 *.zip
 *.tmp
+*.mhtml
 jigar_update*/
 
-# --- Agent / teamwork test artifacts (must never be committed) --
+# --- Local / test artifacts (must never be committed) -----------
 .agents/
 TestBackup/
 test_load/
@@ -49,5 +50,4 @@ ORIGINAL_REQUEST.md
 bin/
 src/
 dst/
-directory-ignore-list.ini
 scratch/

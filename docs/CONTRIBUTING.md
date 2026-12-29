@@ -29,15 +29,10 @@
 Jigar Tools is a community project. Every improvement you make — even fixing a typo — gets your name in this repo **permanently**. Arvind Ji reviews every PR personally and is happy to chat about ideas, bugs, or anything else.
 
 > [!IMPORTANT]
-> **Stability Policy (v2.0 Gold Edition)**
-> Please note that Jigar Tools has entered the **Gold Edition** lifecycle. This means it is considered feature-complete. No further features or updates will be merged unless they address one of the following breaking changes:
-> - Android OS level storage updates breaking current architecture
-> - ADB protocol revisions disrupting operations
-> - Critical data vulnerabilities or arithmetic bugs
-> 
-> *Minor typo fixes and documentation updates are always welcome!*
+> **Stability Policy (v2.1.0)**
+> Jigar Tools is focused on maximum stability for critical user data. PRs that fix bugs, security/escaping issues, Android OS/ADB compatibility regressions, tests, or documentation are always welcome.
 
-This is not a corporate project. There is no roadmap committee, no issue triage bot, no three-week review cycle. If your code addresses critical bugs or updates docs, it gets merged.
+This is not a corporate project. There is no roadmap committee, no issue triage bot, no three-week review cycle. If your code makes the tool safer, faster, or clearer, it gets reviewed quickly.
 
 ---
 
@@ -48,15 +43,25 @@ jigar-tools/
 ├── 📂 .github/workflows/
 │   └── release.yml              # Manual release publisher
 ├── 📂 docs/
+│   ├── android/
+│   │   └── index.html           # Jigar Backup Android app page
+│   ├── app.js                   # Product site interactivity & terminal sim
 │   ├── CHANGELOG.md             # Full version history
-│   └── CONTRIBUTING.md          # This file
-├── JigarSmartSync.ps1           # Titan Backup Engine (main)
-├── JigarSmartRestore.ps1        # Titan Restore Engine (main)
+│   ├── CONTRIBUTING.md          # This file
+│   ├── donate.html              # UPI support page
+│   ├── index.html               # Product landing page (GitHub Pages)
+│   ├── logo.png                 # Optimized 512x512 PNG logo
+│   ├── qr-upi.png               # UPI QR asset
+│   ├── robots.txt               # Search crawler rules
+│   ├── sitemap.xml              # SEO sitemap
+│   └── style.css                # Shared product site stylesheet
+├── JigarSmartSync.ps1           # Titan Backup Engine
+├── JigarSmartRestore.ps1        # Titan Restore Engine
 ├── Jigar_Tools_Setup.bat        # Master launcher + auto-updater
 ├── Jigar_Tools_Uninstall.bat    # Clean uninstaller
-├── LICENSE.md                   # FriendlySource License
+├── LICENSE.md                   # FriendlySource License v1.0
 ├── README.md                    # Main documentation
-└── logo.ico                     # App icon
+└── logo.ico                     # Multi-resolution Windows app icon (16–256px)
 ```
 
 **Auto-generated at runtime (never committed):**

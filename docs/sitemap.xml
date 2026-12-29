@@ -5,7 +5,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://official-arvind.github.io/jigar-tools/</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -14,24 +14,26 @@
     </image:image>
   </url>
 
+  <!-- Android app page -->
+  <url>
+    <loc>https://official-arvind.github.io/jigar-tools/android/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Donation page -->
   <url>
     <loc>https://official-arvind.github.io/jigar-tools/donate.html</loc>
-    <lastmod>2024-05-18T10:00:00+00:00</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://official-arvind.github.io/jigar-tools/android/</loc>
-    <lastmod>2024-05-18T10:00:00+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
   </url>
 
   <!-- Changelog -->
   <url>
     <loc>https://official-arvind.github.io/jigar-tools/CHANGELOG.md</loc>
-    <lastmod>2026-06-19</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

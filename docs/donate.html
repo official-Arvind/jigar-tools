@@ -429,6 +429,45 @@
     }
     .toast-icon { color: var(--green); }
 
+    .custom-amount-wrap {
+      display: none;
+      width: 100%;
+      max-width: 200px;
+      margin-top: -16px;
+      position: relative;
+    }
+    .custom-amount-wrap.visible { display: block; }
+    .custom-amount-symbol {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .custom-amount-input {
+      width: 100%;
+      padding: 12px 16px 12px 32px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.09);
+      color: var(--violet-light);
+      font-weight: 700;
+      font-size: 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-amount-input:focus-visible,
+    .amount-chip:focus-visible,
+    .upi-copy-btn:focus-visible,
+    .pay-link:focus-visible,
+    .back-link:focus-visible {
+      outline: 2px solid var(--violet-light);
+      outline-offset: 2px;
+    }
+    .pay-link.disabled {
+      opacity: 0.55;
+    }
+
     @media (max-width: 540px) {
       .donate-card { padding: 32px 24px; }
       .donate-hero { padding: 72px 0 60px; }
@@ -445,21 +484,20 @@
       <a href="index.html" class="logo-link" aria-label="Jigar Tools home">
         <img src="logo.png" alt="Jigar Tools logo" class="logo-img" />
         <span class="logo-name">Jigar Tools</span>
-        <span class="logo-tag">v2.0-Gold</span>
+        <span class="logo-tag">v2.1.0</span>
       </a>
       <nav class="main-nav" role="navigation" aria-label="Main navigation">
         <a href="index.html#features" class="nav-link">Features</a>
         <a href="index.html#how-it-works" class="nav-link">How It Works</a>
         <a href="index.html#docs" class="nav-link">Docs</a>
+        <a href="android/" class="nav-link nav-link--accent">Android App</a>
         <a href="https://github.com/official-Arvind/jigar-tools" class="nav-link nav-link--gh" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.28-.01-1.03-.02-2.03-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.93.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
           GitHub
         </a>
-        <a href="donate.html" class="btn btn-sm" style="background:linear-gradient(135deg,#f59e0b,#f97316);border-color:rgba(245,158,11,0.3);color:#fff;">
-          ❤️ Support
-        </a>
+        <a href="donate.html" class="btn btn-sm btn-support">❤️ Support</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+      <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -467,6 +505,7 @@
       <a href="index.html#features" class="mobile-nav-link">Features</a>
       <a href="index.html#how-it-works" class="mobile-nav-link">How It Works</a>
       <a href="index.html#docs" class="mobile-nav-link">Docs</a>
+      <a href="android/" class="mobile-nav-link mobile-nav-link--accent">Android App</a>
       <a href="https://github.com/official-Arvind/jigar-tools" class="mobile-nav-link" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
@@ -481,7 +520,7 @@
         <div class="donate-inner">
 
           <a href="index.html" class="back-link">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             Back to Jigar Tools
           </a>
 
@@ -517,7 +556,7 @@
                 </div>
               </div>
               <p class="qr-hint">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                 Open any UPI app and scan this code
               </p>
             </div>
@@ -530,26 +569,26 @@
               <p class="upi-label">UPI ID</p>
               <div class="upi-id-box" role="group" aria-label="UPI ID copy field">
                 <span class="upi-id-text" id="upi-id-value" aria-label="UPI ID: arvindji@fam">arvindji@fam</span>
-                <button class="upi-copy-btn" id="copy-upi-btn" aria-label="Copy UPI ID to clipboard">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <button type="button" class="upi-copy-btn" id="copy-upi-btn" aria-label="Copy UPI ID to clipboard">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                   <span id="copy-upi-text">Copy</span>
                 </button>
               </div>
             </div>
 
             <div class="amounts" role="group" aria-label="Suggested donation amounts">
-              <button class="amount-chip" data-amount="21" aria-pressed="false">₹21</button>
-              <button class="amount-chip" data-amount="51" aria-pressed="false">₹51</button>
-              <button class="amount-chip active" data-amount="101" aria-pressed="true">₹101</button>
-              <button class="amount-chip" data-amount="251" aria-pressed="false">₹251</button>
-              <button class="amount-chip" data-amount="501" aria-pressed="false">₹501</button>
-              <button class="amount-chip" id="custom-chip" data-amount="custom" aria-pressed="false">Custom</button>
+              <button type="button" class="amount-chip" data-amount="21" aria-pressed="false">₹21</button>
+              <button type="button" class="amount-chip" data-amount="51" aria-pressed="false">₹51</button>
+              <button type="button" class="amount-chip active" data-amount="101" aria-pressed="true">₹101</button>
+              <button type="button" class="amount-chip" data-amount="251" aria-pressed="false">₹251</button>
+              <button type="button" class="amount-chip" data-amount="501" aria-pressed="false">₹501</button>
+              <button type="button" class="amount-chip" id="custom-chip" data-amount="custom" aria-pressed="false">Custom</button>
             </div>
 
             <!-- Custom amount input -->
-            <div id="custom-input-wrap" style="display: none; width: 100%; max-width: 200px; margin-top: -16px; position: relative;">
-              <span style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-weight: 600;">₹</span>
-              <input type="number" id="custom-amount" min="1" placeholder="Amount" style="width: 100%; padding: 12px 16px 12px 32px; border-radius: 10px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); color: var(--violet-light); font-weight: 700; font-size: 16px; outline: none;" />
+            <div id="custom-input-wrap" class="custom-amount-wrap">
+              <span class="custom-amount-symbol" aria-hidden="true">₹</span>
+              <input type="number" id="custom-amount" class="custom-amount-input" min="1" step="1" inputmode="numeric" placeholder="Amount" aria-label="Custom donation amount in INR" />
             </div>
 
             <!-- Pay via UPI deep link -->
@@ -606,7 +645,7 @@
   <footer class="site-footer-bottom">
     <div class="footer-bottom-bar">
       <div class="container">
-        <p>Built by <a href="https://github.com/official-Arvind" target="_blank" rel="noopener">Arvind</a>. MIT licensed. No tracking. No servers. Just a script and a cable.</p>
+        <p>© <span data-year>2026</span> <a href="https://github.com/official-Arvind" target="_blank" rel="noopener">Arvind</a>. FriendlySource v1.0 licensed. No tracking. No servers. Just a script and a cable.</p>
       </div>
     </div>
   </footer>
@@ -622,58 +661,84 @@
   <script src="app.js"></script>
   <script>
     (function() {
-      // Check if we arrived here via fallback from Android Chrome intent failure
       const urlParams = new URLSearchParams(window.location.search);
       const isFallback = urlParams.get('fallback') === 'true';
 
-      // ---- Amount chips ----
       const chips = document.querySelectorAll('.amount-chip');
+      const customChip = document.getElementById('custom-chip');
       const payLink = document.getElementById('pay-link');
       const payLinkText = document.getElementById('pay-link-text');
       const customWrap = document.getElementById('custom-input-wrap');
       const customInput = document.getElementById('custom-amount');
       let selectedAmount = 101;
+      let toastTimer = null;
+      let copyTimer = null;
+
+      function syncChipSelection(amt) {
+        let matched = false;
+        chips.forEach(c => {
+          const isMatch = c.id !== 'custom-chip' && parseInt(c.dataset.amount, 10) === amt;
+          c.classList.toggle('active', isMatch);
+          c.setAttribute('aria-pressed', String(isMatch));
+          if (isMatch) matched = true;
+        });
+        if (!matched && amt > 0) {
+          customChip.classList.add('active');
+          customChip.setAttribute('aria-pressed', 'true');
+          customWrap.classList.add('visible');
+          customInput.value = String(amt);
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
 
       if (isFallback) {
-        selectedAmount = parseInt(urlParams.get('am'), 10) || 101;
-        // Remove query parameters from the address bar to prevent loops on refresh
+        const parsed = parseInt(urlParams.get('am'), 10);
+        selectedAmount = parsed > 0 ? parsed : 0;
+        syncChipSelection(selectedAmount);
         window.history.replaceState({}, document.title, window.location.pathname);
-        // Show a toast warning the user
         setTimeout(() => {
-          showToast("System chooser failed. Tap the button below to pay via default app.");
+          showToast('System chooser failed. Tap the button below to pay via default app.');
         }, 500);
       }
 
       function updatePayLink(amt) {
-        const upiParams = `pay?pa=arvindji@fam&pn=Arvind&am=${amt}&cu=INR&tn=Jigar+Tools+Support`;
+        const validAmt = amt && amt > 0 ? amt : 0;
+        const upiParams = validAmt > 0
+          ? `pay?pa=arvindji@fam&pn=Arvind&am=${validAmt}&cu=INR&tn=Jigar+Tools+Support`
+          : 'pay?pa=arvindji@fam&pn=Arvind&cu=INR&tn=Jigar+Tools+Support';
         const upiUrl = `upi://${upiParams}`;
-        
+        const labelAmt = validAmt > 0 ? `₹${validAmt} ` : '';
         const isAndroid = /Android/i.test(navigator.userAgent);
-        
+
         if (isFallback) {
-          // If we are in fallback mode, use the standard upi:// scheme directly
           payLink.href = upiUrl;
-          payLinkText.textContent = `Pay ₹${amt} via Default UPI App`;
-          payLink.setAttribute('aria-label', `Open default UPI app to pay ₹${amt}`);
+          payLinkText.textContent = validAmt > 0
+            ? `Pay ₹${validAmt} via Default UPI App`
+            : 'Open Default UPI App to Pay';
+          payLink.setAttribute('aria-label', `Open default UPI app to pay ${labelAmt}`.trim());
         } else if (isAndroid) {
-          // Use absolute URL for the fallback to ensure it works anywhere
-          let fallbackUrl = `${window.location.origin}${window.location.pathname}?fallback=true&am=${amt}`;
+          let fallbackUrl = `${window.location.origin}${window.location.pathname}?fallback=true${validAmt > 0 ? '&am=' + validAmt : ''}`;
           if (window.location.protocol === 'file:') {
-            fallbackUrl = `https://official-arvind.github.io/jigar-tools/donate.html?fallback=true&am=${amt}`;
+            fallbackUrl = `https://official-arvind.github.io/jigar-tools/donate.html?fallback=true${validAmt > 0 ? '&am=' + validAmt : ''}`;
           }
           const encodedFallback = encodeURIComponent(fallbackUrl);
-          // Omit action parameter to make intent resolution more permissive
           payLink.href = `intent://${upiParams}#Intent;scheme=upi;S.browser_fallback_url=${encodedFallback};end;`;
-          
-          payLink.setAttribute('aria-label', `Open UPI app to pay ₹${amt}`);
-          payLinkText.textContent = `Pay ₹${amt} via UPI App`;
+          payLinkText.textContent = validAmt > 0 ? `Pay ₹${validAmt} via UPI App` : 'Pay via UPI App';
+          payLink.setAttribute('aria-label', `Open UPI app to pay ${labelAmt}`.trim());
         } else {
           payLink.href = upiUrl;
-          payLink.setAttribute('aria-label', `Open UPI app to pay ₹${amt}`);
-          payLinkText.textContent = `Pay ₹${amt} via UPI App`;
+          payLinkText.textContent = validAmt > 0 ? `Pay ₹${validAmt} via UPI App` : 'Pay via UPI App';
+          payLink.setAttribute('aria-label', `Open UPI app to pay ${labelAmt}`.trim());
         }
       }
-      
+
       updatePayLink(selectedAmount);
 
       chips.forEach(chip => {
@@ -681,22 +746,23 @@
           chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
           chip.classList.add('active');
           chip.setAttribute('aria-pressed', 'true');
-          
+
           if (chip.id === 'custom-chip') {
-            customWrap.style.display = 'block';
-            selectedAmount = parseInt(customInput.value) || 0;
+            customWrap.classList.add('visible');
+            selectedAmount = Math.max(0, parseInt(customInput.value, 10) || 0);
             customInput.focus();
-            if (selectedAmount > 0) updatePayLink(selectedAmount);
+            updatePayLink(selectedAmount);
           } else {
-            customWrap.style.display = 'none';
+            customWrap.classList.remove('visible');
             selectedAmount = parseInt(chip.dataset.amount, 10);
             updatePayLink(selectedAmount);
           }
         });
       });
-      
+
       customInput.addEventListener('input', (e) => {
-        selectedAmount = parseInt(e.target.value) || 0;
+        const raw = parseInt(e.target.value, 10);
+        selectedAmount = raw > 0 ? raw : 0;
         updatePayLink(selectedAmount);
       });
 
@@ -704,25 +770,22 @@
       const copyBtn = document.getElementById('copy-upi-btn');
       const copyText = document.getElementById('copy-upi-text');
 
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-msg').textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
+      function markCopied(toastMessage) {
+        copyBtn.classList.add('copied');
+        copyText.textContent = 'Copied!';
+        showToast(toastMessage);
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          copyText.textContent = 'Copy';
+        }, 2000);
       }
 
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText('arvindji@fam');
-          copyBtn.classList.add('copied');
-          copyText.textContent = 'Copied!';
-          showToast('UPI ID copied to clipboard!');
-          setTimeout(() => {
-            copyBtn.classList.remove('copied');
-            copyText.textContent = 'Copy';
-          }, 2000);
+          markCopied('UPI ID copied to clipboard!');
         } catch (err) {
-          // Fallback for browsers that don't support clipboard API
           const el = document.createElement('textarea');
           el.value = 'arvindji@fam';
           el.style.position = 'fixed';
@@ -731,24 +794,8 @@
           el.select();
           document.execCommand('copy');
           document.body.removeChild(el);
-          showToast('UPI ID copied!');
+          markCopied('UPI ID copied!');
         }
-      });
-
-      // ---- Scroll shadow on header ----
-      const header = document.getElementById('site-header');
-      window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 20);
-      }, { passive: true });
-
-      // ---- Hamburger ----
-      const hamburger = document.getElementById('hamburger');
-      const mobileNav = document.getElementById('mobile-nav');
-      hamburger.addEventListener('click', () => {
-        const open = hamburger.classList.toggle('open');
-        hamburger.setAttribute('aria-expanded', open);
-        mobileNav.classList.toggle('open', open);
-        mobileNav.setAttribute('aria-hidden', !open);
       });
     })();
   </script>

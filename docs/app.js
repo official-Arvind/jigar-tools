@@ -20,38 +20,62 @@
   const header    = document.getElementById('site-header');
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
+  const dropdowns = Array.from(document.querySelectorAll('.dl-dropdown'));
 
-  // Scroll shadow on header
-  const onScroll = throttle(() => {
-    header.classList.toggle('scrolled', window.scrollY > 20);
-  }, 60);
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Hamburger toggle
-  hamburger.addEventListener('click', () => {
-    const open = hamburger.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', open);
+  function setMobileNavOpen(open) {
+    if (!hamburger || !mobileNav) return;
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileNav.classList.toggle('open', open);
-    mobileNav.setAttribute('aria-hidden', !open);
-  });
+    mobileNav.setAttribute('aria-hidden', String(!open));
+  }
 
-  // Close mobile nav when a link is clicked
-  mobileNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      mobileNav.setAttribute('aria-hidden', 'true');
+  function closeAllDropdowns(except) {
+    dropdowns.forEach(dd => {
+      if (dd === except) return;
+      dd.classList.remove('open');
+      const btn = dd.querySelector('button');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  if (header) {
+    const onScroll = throttle(() => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    }, 60);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', () => {
+      setMobileNavOpen(!hamburger.classList.contains('open'));
+    });
+
+    mobileNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMobileNavOpen(false));
+    });
+  }
+
+  dropdowns.forEach(dd => {
+    const btn = dd.querySelector('button');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('open');
+      closeAllDropdowns(dd);
+      dd.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
     });
   });
 
-  // Close mobile nav on outside click
+  // Close mobile nav and dropdowns on outside click
   document.addEventListener('click', (e) => {
-    if (!header.contains(e.target) && mobileNav.classList.contains('open')) {
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      mobileNav.setAttribute('aria-hidden', 'true');
+    if (header && !header.contains(e.target) && mobileNav && mobileNav.classList.contains('open')) {
+      setMobileNavOpen(false);
+    }
+    if (!e.target.closest('.dl-dropdown')) {
+      closeAllDropdowns();
     }
   });
 
@@ -144,9 +168,10 @@
   /* ============================================================
      TERMINAL — Optimized & Accurate Terminal Simulation
      ============================================================ */
-  const terminalBody = document.querySelector('.terminal-body');
+  const terminalBody = document.querySelector('.terminal-body[data-terminal-sim="pc"]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   
-  if (terminalBody) {
+  if (terminalBody && !prefersReducedMotion) {
     const filesList = [
       'DCIM/Camera/IMG_20260620_121544.jpg',
       'Music/Favorites/Alan_Walker-Faded.mp3',
@@ -155,10 +180,10 @@
       'WhatsApp/Backups/msgstore.db.crypt14',
       'Documents/Resume_Arvind_Ji.pdf',
       'Movies/Video_Highlight_Goal.mp4',
-      'Android/data/com.jigar.tools/config.ini',
+      'Pictures/Wallpapers/amoled_night.png',
       'Pictures/Screenshots/Screenshot_01.png',
       'Recordings/VoiceNote_20260620.m4a',
-      'Downloads/JigarSmartSync_Latest.zip',
+      'Download/Jigar_Tools_v2.1.0.zip',
       'DCIM/Camera/VID_20260620_021045.mp4'
     ];
 
@@ -211,7 +236,7 @@
 
           const setupLogs1 = [
             { text: '========================================================', class: 't-dim' },
-            { text: '       JIGAR TOOLS - INITIAL SYSTEM AUDIT (v2.0 Gold)', class: 't-cyan' },
+            { text: '       JIGAR TOOLS - INITIAL SYSTEM AUDIT (v2.1.0)', class: 't-cyan' },
             { text: '========================================================', class: 't-dim' },
             { text: '[AUDIT] Checking Directory Content...', class: 't-dim' },
             { text: '  [OK] JigarSmartSync.ps1 found.', class: 't-green' },
@@ -221,7 +246,7 @@
             { text: '[AUDIT] Checking PowerShell Environment...', class: 't-dim' },
             { text: '  [OK] PS 5.1+ Active.', class: 't-green' },
             { text: '[AUDIT] Checking ADB Availability...', class: 't-dim' },
-            { text: '  [WARN] ADB not in system PATH.', class: 't-yellow' },
+            { text: '  [WARN] ADB not found yet (will auto-download on first Sync/Restore).', class: 't-yellow' },
             { text: '[+] Registering Jigar Tools to System PATH...', class: 't-dim' },
             { text: '  [DONE] Path Registered.', class: 't-green' },
             { text: '[+] Planting the Flower (Desktop Shortcut)...', class: 't-dim' },
@@ -246,13 +271,12 @@
           // Launch Master Control Center
           const menuLogs = [
             { text: '========================================================', class: 't-dim' },
-            { text: '       JIGAR TOOLS v2.0 Gold Edition  -  CONTROL CENTER', class: 't-cyan' },
-            { text: '       Local Version: v2.0-Gold (Internal)', class: 't-dim' },
+            { text: '       JIGAR TOOLS v2.1.0  -  MASTER CONTROL CENTER', class: 't-cyan' },
             { text: '========================================================', class: 't-dim' },
             { text: '  ARSENAL:', class: 't-dim' },
             { text: '  [1] JIGARSYNC BACKUP     (20x Threads + 3-Stage Fallback)', class: 't-cyan' },
             { text: '  [2] JIGAR SMART RESTORE  (Full / Selective Folder Restore)', class: 't-dim' },
-            { text: '  [3] DEVICE STATUS        (Check Connection)', class: 't-dim' },
+            { text: '  [3] DEVICE STATUS &amp; APP BACKUP HELPER', class: 't-dim' },
             { text: '  [4] CHECK FOR UPDATES    (GitHub Auto-Updater)', class: 't-dim' },
             { text: '  [5] EXIT                 (Kills ADB server + closes)', class: 't-dim' },
             { text: '========================================================', class: 't-dim' }
@@ -284,9 +308,9 @@
 
           const syncLogs = [
             { text: ' ==============================================================', class: 't-dim' },
-            { text: '   JIGAR SMART SYNC v2.0 Gold Edition  (20x THREADS + TITAN)', class: 't-cyan' },
+            { text: '   JIGAR SMART SYNC v2.1.0  (20x THREADS + 3-STAGE TITAN FALLBACK)', class: 't-cyan' },
             { text: ' ==============================================================', class: 't-dim' },
-            { text: '   Log: Logs\\Sync_2026-06-20_02-56-03.log', class: 't-dim' },
+            { text: '   Log: Logs\\SyncLog_2026-12-29_15-30-00.txt', class: 't-dim' },
             { text: '[SYSTEM] Device Connected & Verified!', class: 't-green' },
             { text: '[SYSTEM] Probing device capabilities...', class: 't-dim' },
             { text: '[SYSTEM] Root Status: Non-Rooted Device', class: 't-yellow' },
@@ -400,9 +424,9 @@
 
           const restoreLogs1 = [
             { text: ' ==============================================================', class: 't-dim' },
-            { text: '   JIGAR SMART RESTORE v2.0 Gold Edition  (20x THREADS + TITAN)', class: 't-cyan' },
+            { text: '   JIGAR SMART RESTORE v2.1.0  (20x THREADS + 3-STAGE TITAN FALLBACK)', class: 't-cyan' },
             { text: ' ==============================================================', class: 't-dim' },
-            { text: '   Log: Logs\\Restore_2026-06-20_02-58-12.log', class: 't-dim' },
+            { text: '   Log: Logs\\RestoreLog_2026-12-29_15-35-00.txt', class: 't-dim' },
             { text: '[SYSTEM] Device Connected & Verified!', class: 't-green' },
             { text: '[SYSTEM] Device Model : pixel_8_pro', class: 't-cyan' },
             { text: '[SYSTEM] Probing device capabilities...', class: 't-dim' },
@@ -523,7 +547,7 @@
 
           const syncLogs = [
             { text: ' ==============================================================', class: 't-dim' },
-            { text: '   JIGAR SMART SYNC v2.0 Gold Edition  (20x THREADS + TITAN)', class: 't-cyan' },
+            { text: '   JIGAR SMART SYNC v2.1.0  (20x THREADS + 3-STAGE TITAN FALLBACK)', class: 't-cyan' },
             { text: ' ==============================================================', class: 't-dim' },
             { text: '[SYSTEM] Device Connected & Verified!', class: 't-cyan' },
             { text: '[SYSTEM] Smart Virtual Drive → Z:\\ mapped', class: 't-green' },
@@ -610,7 +634,7 @@
 
           const uninstallLogs = [
             { text: ' ============================================================', class: 't-dim' },
-            { text: '     JIGAR TOOLS  |  UNINSTALLER v2.0', class: 't-yellow' },
+            { text: '     JIGAR TOOLS  |  UNINSTALLER v2.1.0', class: 't-yellow' },
             { text: ' ============================================================', class: 't-dim' },
             { text: '   This will PERMANENTLY remove Jigar Tools from your system.', class: 't-dim' },
             { text: '   Your backup data choices will be asked separately.', class: 't-dim' },
@@ -744,19 +768,19 @@
     requestAnimationFrame(tick);
   }
 
-  // Set up intersection observer for stat nums
-  const statNums = document.querySelectorAll('.stat-num');
-  const counters = [
-    { el: statNums[0], end: 20, suffix: '×' },
-  ];
+  // Set up intersection observer only for stats explicitly opting into count-up
+  const countEls = document.querySelectorAll('.stat-num[data-count-to]');
+  const statsContainer = document.querySelector('.hero-stats');
 
-  if ('IntersectionObserver' in window && statNums.length) {
+  if ('IntersectionObserver' in window && countEls.length && statsContainer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const statsObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          counters.forEach(({ el, end, suffix }) => {
-            if (el && !el.dataset.animated) {
+          countEls.forEach(el => {
+            if (!el.dataset.animated) {
               el.dataset.animated = '1';
+              const end = parseInt(el.dataset.countTo, 10) || 0;
+              const suffix = el.dataset.countSuffix || '';
               animateCounter(el, end, suffix, 800);
             }
           });
@@ -765,7 +789,7 @@
       });
     }, { threshold: 0.5 });
 
-    statsObserver.observe(document.querySelector('.hero-stats'));
+    statsObserver.observe(statsContainer);
   }
 
   /* ============================================================
@@ -788,20 +812,19 @@
   }
 
   /* ============================================================
-     BACK TO TOP — show after scrolling 400px
+     KEYBOARD — Escape closes mobile menu and dropdowns
      ============================================================ */
-  // Keyboard escape closes mobile menu
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      mobileNav.setAttribute('aria-hidden', 'true');
+    if (e.key === 'Escape') {
+      if (mobileNav && mobileNav.classList.contains('open')) {
+        setMobileNavOpen(false);
+      }
+      closeAllDropdowns();
     }
   });
 
   /* ============================================================
-     CURRENT YEAR in footer (if needed)
+     CURRENT YEAR in footer
      ============================================================ */
   const yearEls = document.querySelectorAll('[data-year]');
   yearEls.forEach(el => { el.textContent = new Date().getFullYear(); });

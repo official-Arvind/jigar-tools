@@ -4,21 +4,22 @@ name: 🚀 Publish Release
 #  JIGAR TOOLS — Manual Release Publisher
 #  Trigger: Actions tab → "Publish Release" → Run workflow
 #  What it does:
-#    1. Gathers every commit since the previous release tag
-#    2. Categorises them into a beautiful changelog
-#    3. Packages ONLY the needed files into a clean ZIP
-#    4. Creates a GitHub release with the generated notes
+#    1. Validates all required package files exist
+#    2. Gathers every commit since the previous release tag
+#    3. Categorises them into a clean changelog
+#    4. Packages ONLY the needed files into a clean top-level folder ZIP
+#    5. Creates a GitHub release (marks latest only for non-prereleases)
 # ──────────────────────────────────────────────────────────────────
 
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: "📦 Version tag  (e.g. v40.0 or v39.2)"
+        description: "📦 Version tag  (e.g. v2.1.0 or v2.1.1-beta)"
         required: true
         type: string
       title_suffix:
-        description: "✏️  Release title suffix  (e.g. 'The Speed Update')"
+        description: "✏️  Release title suffix  (e.g. 'The Polished Release')"
         required: false
         default: ""
         type: string
@@ -43,17 +44,26 @@ jobs:
         with:
           fetch-depth: 0
 
-      # ── 2. Resolve previous release tag ─────────────────────────
+      # ── 2. Validate required release files ──────────────────────
+      - name: ✅  Validate required files
+        run: |
+          for f in JigarSmartSync.ps1 JigarSmartRestore.ps1 Jigar_Tools_Setup.bat Jigar_Tools_Uninstall.bat logo.ico LICENSE.md README.md docs/CHANGELOG.md docs/CONTRIBUTING.md; do
+            if [[ ! -f "$f" ]]; then
+              echo "::error::Required release file missing: $f"
+              exit 1
+            fi
+          done
+          echo "All required release files verified."
+
+      # ── 3. Resolve previous release tag ─────────────────────────
       - name: 🏷️  Find previous release tag
         id: prev
+        env:
+          NEW_TAG: ${{ inputs.version }}
         run: |
-          # Get the most recent tag that is NOT the new one being created
-          PREV=$(git tag --sort=-version:refname \
-                 | grep -v "^${{ inputs.version }}$" \
-                 | head -1)
+          PREV=$(git tag --sort=-creatordate | grep -Fxv "$NEW_TAG" | head -1 || true)
 
           if [[ -z "$PREV" ]]; then
-            # No previous tag → diff from very first commit
             PREV=$(git rev-list --max-parents=0 HEAD)
             echo "first_release=true" >> "$GITHUB_OUTPUT"
             echo "prev_display=the beginning of time" >> "$GITHUB_OUTPUT"
@@ -65,55 +75,54 @@ jobs:
           echo "tag=$PREV" >> "$GITHUB_OUTPUT"
           echo "Previous baseline: $PREV"
 
-      # ── 3. Generate changelog from raw commits ───────────────────
+      # ── 4. Generate changelog from raw commits ───────────────────
       - name: 📝  Generate changelog
         id: changelog
         env:
           PREV_TAG: ${{ steps.prev.outputs.tag }}
-          NEW_TAG:  ${{ inputs.version }}
+          NEW_TAG: ${{ inputs.version }}
           PREV_DISPLAY: ${{ steps.prev.outputs.prev_display }}
+          REPO: ${{ github.repository }}
         run: |
-          # ---- Collect commit log -----------------------------------
           COMMITS=$(git log "${PREV_TAG}..HEAD" \
-                      --pretty=format:"%H|%s|%an" \
+                      --pretty=format:"%H%x1f%s%x1f%an" \
                       --no-merges \
                       --reverse)
 
-          # ---- Bucket arrays ---------------------------------------
-          FEAT=()   # ✨ New features / major additions
-          IMPR=()   # ⚡ Improvements & enhancements
-          FIX=()    # 🐛 Bug fixes
-          PERF=()   # 🏎️ Performance
-          DOCS=()   # 📝 Documentation
-          CLEAN=()  # 🗂️  Chore / cleanup / refactor
-          BREAK=()  # 💥 Breaking changes
-          OTHER=()  # Everything else
+          FEAT=()
+          IMPR=()
+          FIX=()
+          PERF=()
+          DOCS=()
+          CLEAN=()
+          BREAK=()
+          OTHER=()
 
-          while IFS='|' read -r hash subject author; do
+          SEP=$'\x1f'
+          while IFS="$SEP" read -r hash subject author; do
             [[ -z "$hash" ]] && continue
 
             SHORT="${hash:0:7}"
-            URL="https://github.com/${{ github.repository }}/commit/$hash"
+            URL="https://github.com/${REPO}/commit/$hash"
             LINK="[\`$SHORT\`]($URL)"
             LINE="- $LINK  **$subject**  *(by $author)*"
 
-            MSG_LOWER=$(echo "$subject" | tr '[:upper:]' '[:lower:]')
+            MSG_LOWER=$(printf '%s' "$subject" | tr '[:upper:]' '[:lower:]')
 
             case "$MSG_LOWER" in
-              *"breaking"*|*"💥"*|*"!:"*)          BREAK+=("$LINE") ;;
-              feat*|"✨"*|"🚀"*|"🎉"*|"🆕"*|"new"*|"add"*|"implement"*) FEAT+=("$LINE") ;;
-              perf*|"🏎"*|"⚡"*|"🔥"*|"speed"*|"fast"*|"optim"*)         PERF+=("$LINE") ;;
-              fix*|"🐛"*|"🔧"*|"🩹"*|"patch"*|"hotfix"*|"resolve"*)      FIX+=("$LINE") ;;
-              "📝"*|"📚"*|doc*|readme*|"changelog"*|"license"*|"contrib"*) DOCS+=("$LINE") ;;
+              *"breaking"*|*"💥"*|*"!:"*)                                BREAK+=("$LINE") ;;
+              feat*|"✨"*|"🚀"*|"🎉"*|"🆕"*|"new "*|"add "*|implement*)  FEAT+=("$LINE") ;;
+              perf*|"🏎"*|"⚡"*|"🔥"*|speed*|fast*|optim*)               PERF+=("$LINE") ;;
+              fix*|"🐛"*|"🔧"*|"🩹"*|patch*|hotfix*|resolve*)            FIX+=("$LINE") ;;
+              "📝"*|"📚"*|doc*|readme*|changelog*|license*|contrib*)     DOCS+=("$LINE") ;;
               "🗂"*|"🧹"*|"🗑"*|chore*|clean*|refactor*|rename*|move*|remove*) CLEAN+=("$LINE") ;;
-              impr*|"🔼"*|updat*|enhanc*|upgrad*|bump*)                   IMPR+=("$LINE") ;;
-              *)                                                            OTHER+=("$LINE") ;;
+              impr*|"🔼"*|updat*|enhanc*|upgrad*|bump*)                  IMPR+=("$LINE") ;;
+              *)                                                         OTHER+=("$LINE") ;;
             esac
           done <<< "$COMMITS"
 
-          TOTAL=$(echo "$COMMITS" | grep -c '.' || true)
+          TOTAL=$(printf '%s\n' "$COMMITS" | grep -c '.' || true)
 
-          # ---- Build the markdown body ----------------------------
           {
             echo "## 📦 What's in $NEW_TAG"
             echo ""
@@ -123,43 +132,36 @@ jobs:
               for l in "${BREAK[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#FEAT[@]}" -gt 0 ]]; then
               echo "### ✨ New Features"
               for l in "${FEAT[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#IMPR[@]}" -gt 0 ]]; then
               echo "### 🔼 Improvements"
               for l in "${IMPR[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#PERF[@]}" -gt 0 ]]; then
               echo "### ⚡ Performance"
               for l in "${PERF[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#FIX[@]}" -gt 0 ]]; then
               echo "### 🐛 Bug Fixes"
               for l in "${FIX[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#DOCS[@]}" -gt 0 ]]; then
               echo "### 📝 Documentation"
               for l in "${DOCS[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#CLEAN[@]}" -gt 0 ]]; then
               echo "### 🗂️ Cleanup & Maintenance"
               for l in "${CLEAN[@]}"; do echo "$l"; done
               echo ""
             fi
-
             if [[ "${#OTHER[@]}" -gt 0 ]]; then
               echo "### 🔀 Other Changes"
               for l in "${OTHER[@]}"; do echo "$l"; done
@@ -175,8 +177,8 @@ jobs:
             echo "## 📥 Installation"
             echo ""
             echo '1. **Download** `Jigar_Tools_'"$NEW_TAG"'.zip` below'
-            echo "2. **Extract** anywhere on your PC"
-            echo "3. **Run** \`Jigar_Tools_Setup.bat\` as Administrator"
+            echo "2. **Extract** the folder anywhere on your PC"
+            echo '3. **Run** `Jigar_Tools_Setup.bat` as Administrator'
             echo "4. Connect your phone and choose your weapon 🚀"
             echo ""
             echo "---"
@@ -191,25 +193,26 @@ jobs:
             echo '| `Jigar_Tools_Uninstall.bat` | Clean Uninstaller |'
             echo '| `logo.ico` | App icon |'
             echo '| `docs/` | CHANGELOG · CONTRIBUTING |'
-            echo '| `LICENSE.md` | FriendlySource License |'
+            echo '| `LICENSE.md` | FriendlySource License v1.0 |'
             echo '| `README.md` | Full documentation |'
             echo ""
             echo "---"
             echo ""
             echo "> **Made with raw energy by [Arvind Ji](https://github.com/official-Arvind) 🚀**"
-            echo "> Free forever · [Official Repo](https://github.com/${{ github.repository }})"
-
+            echo "> Free forever · [Official Repo](https://github.com/${REPO})"
           } > release_notes.md
 
           echo "total=$TOTAL" >> "$GITHUB_OUTPUT"
           echo "Generated $TOTAL commits into release notes."
 
-      # ── 4. Build release title ───────────────────────────────────
+      # ── 5. Build release title ───────────────────────────────────
       - name: 🏷️  Build release title
         id: title
+        env:
+          NEW_TAG: ${{ inputs.version }}
+          SUFFIX: ${{ inputs.title_suffix }}
         run: |
-          BASE="🚀 Jigar Tools ${{ inputs.version }}"
-          SUFFIX="${{ inputs.title_suffix }}"
+          BASE="🚀 Jigar Tools $NEW_TAG"
           if [[ -n "$SUFFIX" ]]; then
             FULL="$BASE — $SUFFIX"
           else
@@ -218,53 +221,52 @@ jobs:
           echo "title=$FULL" >> "$GITHUB_OUTPUT"
           echo "Release title: $FULL"
 
-      # ── 5. Package only the needed files ─────────────────────────
+      # ── 6. Package only the needed files inside a single top-level folder ──
       - name: 📦  Build release ZIP
+        env:
+          NEW_TAG: ${{ inputs.version }}
         run: |
-          ZIPNAME="Jigar_Tools_${{ inputs.version }}.zip"
-          PKG="release_package"
+          ZIPNAME="Jigar_Tools_${NEW_TAG}.zip"
+          STAGE="release_stage"
+          TOPDIR="Jigar_Tools_${NEW_TAG}"
+          PKG="$STAGE/$TOPDIR"
 
+          rm -rf "$STAGE" "$ZIPNAME"
           mkdir -p "$PKG/docs"
 
-          # Core scripts & launcher
-          cp JigarSmartSync.ps1      "$PKG/"
-          cp JigarSmartRestore.ps1   "$PKG/"
-          cp Jigar_Tools_Setup.bat   "$PKG/"
+          cp JigarSmartSync.ps1        "$PKG/"
+          cp JigarSmartRestore.ps1     "$PKG/"
+          cp Jigar_Tools_Setup.bat     "$PKG/"
           cp Jigar_Tools_Uninstall.bat "$PKG/"
+          cp logo.ico                  "$PKG/"
+          cp LICENSE.md                "$PKG/"
+          cp README.md                 "$PKG/"
+          cp docs/CHANGELOG.md         "$PKG/docs/"
+          cp docs/CONTRIBUTING.md      "$PKG/docs/"
 
-          # Assets & docs
-          cp logo.ico   "$PKG/"
-          cp LICENSE.md "$PKG/"
-          cp README.md  "$PKG/"
+          (
+            cd "$STAGE"
+            zip -r "../$ZIPNAME" "$TOPDIR" \
+              --exclude "*.git*" \
+              --exclude "*__pycache__*"
+          )
 
-          # docs/ folder (CHANGELOG, CONTRIBUTING)
-          cp docs/CHANGELOG.md    "$PKG/docs/"
-          cp docs/CONTRIBUTING.md "$PKG/docs/"
-
-          # Create ZIP
-          cd "$PKG"
-          zip -r "../$ZIPNAME" . \
-            --exclude "*.git*" \
-            --exclude "*__pycache__*"
-
-          cd ..
           echo "ZIPNAME=$ZIPNAME" >> "$GITHUB_ENV"
 
-          # Report sizes
           echo ""
           echo "── Package contents ──────────────────────────"
           unzip -l "$ZIPNAME"
           echo "─────────────────────────────────────────────"
           du -sh "$ZIPNAME"
 
-      # ── 6. Create the GitHub release ─────────────────────────────
+      # ── 7. Create the GitHub release ─────────────────────────────
       - name: 🎉  Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name:   ${{ inputs.version }}
-          name:       ${{ steps.title.outputs.title }}
-          body_path:  release_notes.md
-          files:      ${{ env.ZIPNAME }}
+          tag_name: ${{ inputs.version }}
+          name: ${{ steps.title.outputs.title }}
+          body_path: release_notes.md
+          files: ${{ env.ZIPNAME }}
           prerelease: ${{ inputs.prerelease }}
-          make_latest: true
+          make_latest: ${{ inputs.prerelease && 'false' || 'true' }}
           fail_on_unmatched_files: true
